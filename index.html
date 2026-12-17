@@ -1,0 +1,777 @@
+// FREQUÊNCIA MORTA — Inventário e catálogo de itens
+// Ícones: emojis incluídos como identificadores visuais para a interface do Replit.
+// Limites: cura/agilidade 10 por tipo; itens únicos 1; munição total: pistola 150, fuzil 250.
+
+export const ITEM_CATALOG = [
+  {
+    "id": "rifil-vigia",
+    "name": "Vigia",
+    "category": "rifle",
+    "icon": "🎯",
+    "description": "Fuzil de aparência desgastada.",
+    "rarity": "comum",
+    "slot": "arma_primaria"
+  },
+  {
+    "id": "rifil-ermo",
+    "name": "Ermo",
+    "category": "rifle",
+    "icon": "🌫️",
+    "description": "Fuzil pesado encontrado em uma instalação abandonada.",
+    "rarity": "comum",
+    "slot": "arma_primaria"
+  },
+  {
+    "id": "rifil-lamento",
+    "name": "Lamento",
+    "category": "rifle",
+    "icon": "🕯️",
+    "description": "Arma rara marcada por símbolos estranhos.",
+    "rarity": "raro",
+    "slot": "arma_primaria"
+  },
+  {
+    "id": "rifil-sentinela",
+    "name": "Sentinela",
+    "category": "rifle",
+    "icon": "🛡️",
+    "description": "Fuzil de patrulha com acabamento escuro.",
+    "rarity": "comum",
+    "slot": "arma_primaria"
+  },
+  {
+    "id": "rifil-ultima-luz",
+    "name": "Última Luz",
+    "category": "rifle",
+    "icon": "✨",
+    "description": "Peça rara ligada aos mistérios do mundo.",
+    "rarity": "raro",
+    "slot": "arma_primaria"
+  },
+  {
+    "id": "bastao-baseball",
+    "name": "Bastão de Baseball",
+    "category": "melee",
+    "icon": "🏏",
+    "description": "Bastão de madeira marcado pelo tempo.",
+    "rarity": "comum",
+    "slot": "arma_corpo_a_corpo"
+  },
+  {
+    "id": "facao",
+    "name": "Facão",
+    "category": "melee",
+    "icon": "🔪",
+    "description": "Ferramenta de lâmina larga.",
+    "rarity": "comum",
+    "slot": "arma_corpo_a_corpo"
+  },
+  {
+    "id": "barra-ferro",
+    "name": "Barra de Ferro",
+    "category": "melee",
+    "icon": "⛓️",
+    "description": "Pedaço de metal pesado.",
+    "rarity": "comum",
+    "slot": "arma_corpo_a_corpo"
+  },
+  {
+    "id": "machadinha",
+    "name": "Machadinha",
+    "category": "melee",
+    "icon": "🪓",
+    "description": "Ferramenta antiga de exploração.",
+    "rarity": "comum",
+    "slot": "arma_corpo_a_corpo"
+  },
+  {
+    "id": "cano-metal",
+    "name": "Cano de Metal",
+    "category": "melee",
+    "icon": "🔩",
+    "description": "Cano resistente improvisado.",
+    "rarity": "comum",
+    "slot": "arma_corpo_a_corpo"
+  },
+  {
+    "id": "pistola-eco",
+    "name": "Eco",
+    "category": "pistol",
+    "icon": "🔫",
+    "description": "Pistola compacta de aparência antiga.",
+    "rarity": "comum",
+    "slot": "arma_secundaria"
+  },
+  {
+    "id": "pistola-bruma",
+    "name": "Bruma",
+    "category": "pistol",
+    "icon": "🔫",
+    "description": "Pistola com acabamento fosco.",
+    "rarity": "comum",
+    "slot": "arma_secundaria"
+  },
+  {
+    "id": "pistola-vigilia",
+    "name": "Vigília",
+    "category": "pistol",
+    "icon": "🔫",
+    "description": "Pistola guardada em um estojo lacrado.",
+    "rarity": "comum",
+    "slot": "arma_secundaria"
+  },
+  {
+    "id": "pistola-cinza",
+    "name": "Cinza",
+    "category": "pistol",
+    "icon": "🔫",
+    "description": "Pistola simples e desgastada.",
+    "rarity": "comum",
+    "slot": "arma_secundaria"
+  },
+  {
+    "id": "pistola-pressagio",
+    "name": "Presságio",
+    "category": "pistol",
+    "icon": "🔫",
+    "description": "Pistola incomum que reage ao paranormal.",
+    "rarity": "comum",
+    "slot": "arma_secundaria"
+  },
+  {
+    "id": "curativo",
+    "name": "Kit de Curativos",
+    "category": "healing",
+    "icon": "healing",
+    "description": "🩹",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Recupera uma pequena quantidade de vida."
+  },
+  {
+    "id": "atadura",
+    "name": "Atadura Reforçada",
+    "category": "healing",
+    "icon": "healing",
+    "description": "🩹",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Ajuda a recuperar vida."
+  },
+  {
+    "id": "spray-medico",
+    "name": "Spray Médico",
+    "category": "healing",
+    "icon": "healing",
+    "description": "🧴",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Recurso médico de uso rápido."
+  },
+  {
+    "id": "dose-estabilizadora",
+    "name": "Dose Estabilizadora",
+    "category": "healing",
+    "icon": "healing",
+    "description": "💉",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Ajuda a recuperar e estabilizar."
+  },
+  {
+    "id": "kit-emergencia",
+    "name": "Kit de Emergência",
+    "category": "healing",
+    "icon": "healing",
+    "description": "🧰",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Kit médico completo."
+  },
+  {
+    "id": "energetico",
+    "name": "Energético",
+    "category": "agility",
+    "icon": "agility",
+    "description": "⚡",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Impulso temporário de agilidade."
+  },
+  {
+    "id": "cafe-forte",
+    "name": "Café Forte",
+    "category": "agility",
+    "icon": "agility",
+    "description": "☕",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Ajuda a manter o ritmo."
+  },
+  {
+    "id": "isotonico",
+    "name": "Isotônico",
+    "category": "agility",
+    "icon": "agility",
+    "description": "🥤",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Recupera parte do fôlego."
+  },
+  {
+    "id": "estimulante",
+    "name": "Estimulante",
+    "category": "agility",
+    "icon": "agility",
+    "description": "🧪",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Melhora temporariamente a agilidade."
+  },
+  {
+    "id": "adrenalina",
+    "name": "Adrenalina Sintética",
+    "category": "agility",
+    "icon": "agility",
+    "description": "⚡",
+    "rarity": "comum",
+    "stackable": true,
+    "effects": "Impulso temporário de agilidade e fôlego."
+  },
+  {
+    "id": "armadura-civil",
+    "name": "Conjunto Civil",
+    "category": "armor",
+    "icon": "🧥",
+    "description": "Conjunto completo de proteção leve.",
+    "rarity": "intermediaria",
+    "slot": "armadura",
+    "armor": 2
+  },
+  {
+    "id": "armadura-tatica",
+    "name": "Conjunto Tático",
+    "category": "armor",
+    "icon": "🦺",
+    "description": "Conjunto completo reforçado.",
+    "rarity": "intermediaria",
+    "slot": "armadura",
+    "armor": 4
+  },
+  {
+    "id": "armadura-guarda",
+    "name": "Conjunto Guarda",
+    "category": "armor",
+    "icon": "🛡️",
+    "description": "Conjunto completo de proteção avançada.",
+    "rarity": "avancada",
+    "slot": "armadura",
+    "armor": 6
+  },
+  {
+    "id": "armadura-operacao",
+    "name": "Conjunto de Operações",
+    "category": "armor",
+    "icon": "🥋",
+    "description": "Conjunto completo de alto nível.",
+    "rarity": "avancada",
+    "slot": "armadura",
+    "armor": 8
+  },
+  {
+    "id": "armadura-fortaleza",
+    "name": "Conjunto Fortaleza",
+    "category": "armor",
+    "icon": "🏰",
+    "description": "Conjunto completo de proteção superior.",
+    "rarity": "melhor",
+    "slot": "armadura",
+    "armor": 10
+  },
+  {
+    "id": "gorro-cinza",
+    "name": "Gorro Cinza",
+    "category": "accessory",
+    "icon": "🧢",
+    "description": "Acessório visual para o espaço: cabeca.",
+    "rarity": "comum",
+    "slot": "cabeca"
+  },
+  {
+    "id": "capuz-escuro",
+    "name": "Capuz Escuro",
+    "category": "accessory",
+    "icon": "🥷",
+    "description": "Acessório visual para o espaço: cabeca.",
+    "rarity": "comum",
+    "slot": "cabeca"
+  },
+  {
+    "id": "bone-desgastado",
+    "name": "Boné Desgastado",
+    "category": "accessory",
+    "icon": "🧢",
+    "description": "Acessório visual para o espaço: cabeca.",
+    "rarity": "comum",
+    "slot": "cabeca"
+  },
+  {
+    "id": "faixa-preta",
+    "name": "Faixa Preta",
+    "category": "accessory",
+    "icon": "🎽",
+    "description": "Acessório visual para o espaço: cabeca.",
+    "rarity": "comum",
+    "slot": "cabeca"
+  },
+  {
+    "id": "touca-forrada",
+    "name": "Touca Forrada",
+    "category": "accessory",
+    "icon": "🧶",
+    "description": "Acessório visual para o espaço: cabeca.",
+    "rarity": "comum",
+    "slot": "cabeca"
+  },
+  {
+    "id": "oculos-escuros",
+    "name": "Óculos Escuros",
+    "category": "accessory",
+    "icon": "🕶️",
+    "description": "Acessório visual para o espaço: rosto.",
+    "rarity": "comum",
+    "slot": "rosto"
+  },
+  {
+    "id": "oculos-redondos",
+    "name": "Óculos Redondos",
+    "category": "accessory",
+    "icon": "👓",
+    "description": "Acessório visual para o espaço: rosto.",
+    "rarity": "comum",
+    "slot": "rosto"
+  },
+  {
+    "id": "mascara-tecido",
+    "name": "Máscara de Tecido",
+    "category": "accessory",
+    "icon": "😷",
+    "description": "Acessório visual para o espaço: rosto.",
+    "rarity": "comum",
+    "slot": "rosto"
+  },
+  {
+    "id": "oculos-retangulares",
+    "name": "Óculos Retangulares",
+    "category": "accessory",
+    "icon": "👓",
+    "description": "Acessório visual para o espaço: rosto.",
+    "rarity": "comum",
+    "slot": "rosto"
+  },
+  {
+    "id": "mascara-respiracao",
+    "name": "Máscara de Respiração",
+    "category": "accessory",
+    "icon": "🎭",
+    "description": "Acessório visual para o espaço: rosto.",
+    "rarity": "comum",
+    "slot": "rosto"
+  },
+  {
+    "id": "mochila-preta",
+    "name": "Mochila Preta",
+    "category": "accessory",
+    "icon": "🎒",
+    "description": "Acessório visual para o espaço: costas.",
+    "rarity": "comum",
+    "slot": "costas"
+  },
+  {
+    "id": "mochila-campo",
+    "name": "Mochila de Campo",
+    "category": "accessory",
+    "icon": "🎒",
+    "description": "Acessório visual para o espaço: costas.",
+    "rarity": "comum",
+    "slot": "costas"
+  },
+  {
+    "id": "capa-curta",
+    "name": "Capa Curta",
+    "category": "accessory",
+    "icon": "🧥",
+    "description": "Acessório visual para o espaço: costas.",
+    "rarity": "comum",
+    "slot": "costas"
+  },
+  {
+    "id": "bolsa-transversal",
+    "name": "Bolsa Transversal",
+    "category": "accessory",
+    "icon": "👜",
+    "description": "Acessório visual para o espaço: costas.",
+    "rarity": "comum",
+    "slot": "costas"
+  },
+  {
+    "id": "manto-gasto",
+    "name": "Manto Gasto",
+    "category": "accessory",
+    "icon": "🧥",
+    "description": "Acessório visual para o espaço: costas.",
+    "rarity": "comum",
+    "slot": "costas"
+  },
+  {
+    "id": "munhequeira",
+    "name": "Munhequeira Preta",
+    "category": "accessory",
+    "icon": "⌚",
+    "description": "Acessório visual para o espaço: braco.",
+    "rarity": "comum",
+    "slot": "braco"
+  },
+  {
+    "id": "luvas-sem-dedos",
+    "name": "Luvas sem Dedos",
+    "category": "accessory",
+    "icon": "🧤",
+    "description": "Acessório visual para o espaço: braco.",
+    "rarity": "comum",
+    "slot": "braco"
+  },
+  {
+    "id": "bracelete-metal",
+    "name": "Bracelete de Metal",
+    "category": "accessory",
+    "icon": "🔗",
+    "description": "Acessório visual para o espaço: braco.",
+    "rarity": "comum",
+    "slot": "braco"
+  },
+  {
+    "id": "atadura-braco",
+    "name": "Atadura no Braço",
+    "category": "accessory",
+    "icon": "🩹",
+    "description": "Acessório visual para o espaço: braco.",
+    "rarity": "comum",
+    "slot": "braco"
+  },
+  {
+    "id": "relogio-velho",
+    "name": "Relógio Antigo",
+    "category": "accessory",
+    "icon": "⌚",
+    "description": "Acessório visual para o espaço: braco.",
+    "rarity": "comum",
+    "slot": "braco"
+  },
+  {
+    "id": "colar-cruz",
+    "name": "Colar com Cruz",
+    "category": "accessory",
+    "icon": "✝️",
+    "description": "Acessório visual para o espaço: pescoco.",
+    "rarity": "comum",
+    "slot": "pescoco"
+  },
+  {
+    "id": "colar-ametista",
+    "name": "Colar de Ametista",
+    "category": "accessory",
+    "icon": "💜",
+    "description": "Acessório visual para o espaço: pescoco.",
+    "rarity": "comum",
+    "slot": "pescoco"
+  },
+  {
+    "id": "cachecol-escuro",
+    "name": "Cachecol Escuro",
+    "category": "accessory",
+    "icon": "🧣",
+    "description": "Acessório visual para o espaço: pescoco.",
+    "rarity": "comum",
+    "slot": "pescoco"
+  },
+  {
+    "id": "corrente-prata",
+    "name": "Corrente Prateada",
+    "category": "accessory",
+    "icon": "⛓️",
+    "description": "Acessório visual para o espaço: pescoco.",
+    "rarity": "comum",
+    "slot": "pescoco"
+  },
+  {
+    "id": "pingente-sino",
+    "name": "Pingente de Sino",
+    "category": "accessory",
+    "icon": "🔔",
+    "description": "Acessório visual para o espaço: pescoco.",
+    "rarity": "comum",
+    "slot": "pescoco"
+  },
+  {
+    "id": "cinto-preto",
+    "name": "Cinto Preto",
+    "category": "accessory",
+    "icon": "〰️",
+    "description": "Acessório visual para o espaço: cintura.",
+    "rarity": "comum",
+    "slot": "cintura"
+  },
+  {
+    "id": "corrente-cintura",
+    "name": "Corrente de Cintura",
+    "category": "accessory",
+    "icon": "⛓️",
+    "description": "Acessório visual para o espaço: cintura.",
+    "rarity": "comum",
+    "slot": "cintura"
+  },
+  {
+    "id": "coldre-decorativo",
+    "name": "Acessório de Cintura",
+    "category": "accessory",
+    "icon": "🧷",
+    "description": "Acessório visual para o espaço: cintura.",
+    "rarity": "comum",
+    "slot": "cintura"
+  },
+  {
+    "id": "chaveiro-metal",
+    "name": "Chaveiro de Metal",
+    "category": "accessory",
+    "icon": "🔑",
+    "description": "Acessório visual para o espaço: cintura.",
+    "rarity": "comum",
+    "slot": "cintura"
+  },
+  {
+    "id": "bolsa-cintura",
+    "name": "Bolsa de Cintura",
+    "category": "accessory",
+    "icon": "👝",
+    "description": "Acessório visual para o espaço: cintura.",
+    "rarity": "comum",
+    "slot": "cintura"
+  }
+];
+
+export const ITEM_CATEGORIES = {
+  rifle: "Fuzis",
+  melee: "Corpo a corpo",
+  pistol: "Pistolas",
+  healing: "Cura",
+  agility: "Agilidade",
+  armor: "Conjuntos de armadura",
+  accessory: "Acessórios"
+};
+
+export const INVENTORY_LIMITS = {
+  healingPerItem: 10,
+  agilityPerItem: 10,
+  uniqueItem: 1,
+  pistolAmmoTotal: 150,
+  rifleAmmoTotal: 250
+};
+
+export const EQUIPMENT_SLOTS = [
+  "arma_primaria", "arma_secundaria", "arma_corpo_a_corpo",
+  "armadura", "cabeca", "rosto", "costas", "braco", "pescoco", "cintura"
+];
+
+export function getItem(itemId) {
+  return ITEM_CATALOG.find(item => item.id === itemId) ?? null;
+}
+
+export function createInventory() {
+  return { items: [], equipped: {}, ammunition: { pistol: 0, rifle: 0 } };
+}
+
+export function addItem(inventory, itemId, quantity = 1) {
+  const definition = getItem(itemId);
+  if (!definition) return { success: false, message: "Item não encontrado." };
+  if (!Number.isInteger(quantity) || quantity < 1) return { success: false, message: "Quantidade inválida." };
+
+  const current = inventory.items.find(entry => entry.id === itemId);
+  const stackable = definition.category === "healing" || definition.category === "agility";
+  const limit = stackable ? 10 : 1;
+  const currentQuantity = current?.quantity ?? 0;
+  if (currentQuantity + quantity > limit) {
+    return { success: false, message: stackable
+      ? `Limite de 10 unidades por tipo: ${definition.name}.`
+      : `Você só pode carregar 1 unidade de ${definition.name}.` };
+  }
+  if (current) current.quantity += quantity;
+  else inventory.items.push({ id: itemId, quantity });
+  return { success: true, message: `${definition.name} adicionado.` };
+}
+
+export function removeItem(inventory, itemId, quantity = 1) {
+  const entry = inventory.items.find(item => item.id === itemId);
+  if (!entry || !Number.isInteger(quantity) || quantity < 1 || entry.quantity < quantity)
+    return { success: false, message: "Quantidade indisponível." };
+  entry.quantity -= quantity;
+  if (entry.quantity === 0) inventory.items = inventory.items.filter(item => item.id !== itemId);
+  return { success: true };
+}
+
+export function addAmmo(inventory, type, quantity) {
+  if (!["pistol", "rifle"].includes(type) || !Number.isInteger(quantity) || quantity < 1)
+    return { success: false, message: "Quantidade ou tipo inválido." };
+  const max = type === "pistol" ? INVENTORY_LIMITS.pistolAmmoTotal : INVENTORY_LIMITS.rifleAmmoTotal;
+  if (inventory.ammunition[type] + quantity > max)
+    return { success: false, message: `Limite total de ${max} munições atingido.` };
+  inventory.ammunition[type] += quantity;
+  return { success: true, current: inventory.ammunition[type], max };
+}
+
+export function removeAmmo(inventory, type, quantity) {
+  if (!["pistol", "rifle"].includes(type) || !Number.isInteger(quantity) ||
+      quantity < 1 || inventory.ammunition[type] < quantity)
+    return { success: false, message: "Munição indisponível." };
+  inventory.ammunition[type] -= quantity;
+  return { success: true, current: inventory.ammunition[type] };
+}
+
+export function equipItem(inventory, itemId) {
+  const item = getItem(itemId);
+  if (!item || !inventory.items.some(entry => entry.id === itemId))
+    return { success: false, message: "Item não encontrado no inventário." };
+  if (!item.slot) return { success: false, message: "Este item não pode ser equipado." };
+  inventory.equipped[item.slot] = itemId;
+  return { success: true, slot: item.slot, item };
+}
+
+export function unequipSlot(inventory, slot) {
+  if (!inventory.equipped[slot]) return { success: false, message: "Espaço vazio." };
+  delete inventory.equipped[slot];
+  return { success: true };
+}
+
+export function useItem(inventory, itemId) {
+  const item = getItem(itemId);
+  if (!item || !["healing", "agility"].includes(item.category))
+    return { success: false, message: "Este item não é consumível." };
+  const removed = removeItem(inventory, itemId, 1);
+  return removed.success
+    ? { success: true, effects: item.effects ?? {}, message: `${item.name} utilizado.` }
+    : removed;
+}
+
+export function getInventoryDetails(inventory) {
+  return inventory.items.map(entry => {
+    const definition = getItem(entry.id);
+    return definition ? { ...definition, quantity: entry.quantity } : null;
+  }).filter(Boolean);
+}
+// FREQUÊNCIA MORTA — Ficha de personagem
+// Cada atributo pode chegar a 100. O orçamento inicial total continua em 75 PD,
+// conforme a configuração anterior; o mestre pode alterar o orçamento em capítulos futuros.
+
+export const SHEET_RULES = {
+  maxAttributePoints: 75,
+  maxAttributeValue: 100,
+  startingAttributeValue: 10,
+  startingHealth: 100,
+  startingStamina: 100,
+  resourceControl: "master"
+};
+
+export const ATTRIBUTE_NAMES = {
+  forca: "Força",
+  folego: "Fôlego",
+  intelecto: "Intelecto",
+  percepcao: "Percepção",
+  sorte: "Sorte",
+  agilidade: "Agilidade"
+};
+
+export const CHARACTER_EQUIPMENT_SLOTS = [
+  { id: "arma_primaria", label: "Arma principal" },
+  { id: "arma_secundaria", label: "Arma secundária" },
+  { id: "arma_corpo_a_corpo", label: "Corpo a corpo" },
+  { id: "armadura", label: "Conjunto de armadura" },
+  { id: "cabeca", label: "Cabeça" },
+  { id: "rosto", label: "Rosto" },
+  { id: "costas", label: "Costas" },
+  { id: "braco", label: "Braço" },
+  { id: "pescoco", label: "Pescoço" },
+  { id: "cintura", label: "Cintura" }
+];
+
+export function createCharacterSheet({ name = "", age = "", characterId = "", profileImage = null } = {}) {
+  const attributes = Object.fromEntries(Object.keys(ATTRIBUTE_NAMES).map(key => [key, SHEET_RULES.startingAttributeValue]));
+  return {
+    characterId,
+    profile: { name, age, image: profileImage },
+    attributes,
+    resources: {
+      health: { current: 100, max: 100 },
+      stamina: { current: 100, max: 100 }
+    },
+    resourceControl: "master",
+    equipment: Object.fromEntries(CHARACTER_EQUIPMENT_SLOTS.map(slot => [slot.id, null])),
+    inventory: { items: [], equipped: {}, ammunition: { pistol: 0, rifle: 0 } },
+    combat: { conditions: [], notes: "" }
+  };
+}
+
+export function getAttributePointTotal(sheet) {
+  return Object.values(sheet.attributes).reduce((sum, value) => sum + value, 0);
+}
+export function getRemainingAttributePoints(sheet) {
+  return SHEET_RULES.maxAttributePoints - getAttributePointTotal(sheet);
+}
+export function setAttribute(sheet, key, value) {
+  if (!(key in ATTRIBUTE_NAMES)) return { success: false, message: "Atributo desconhecido." };
+  if (!Number.isInteger(value) || value < 0 || value > SHEET_RULES.maxAttributeValue)
+    return { success: false, message: "Cada atributo deve ficar entre 0 e 100." };
+  const nextTotal = getAttributePointTotal(sheet) - sheet.attributes[key] + value;
+  if (nextTotal > SHEET_RULES.maxAttributePoints)
+    return { success: false, message: "O personagem ultrapassaria o orçamento atual de 75 PD." };
+  sheet.attributes[key] = value;
+  return { success: true, total: nextTotal, remaining: SHEET_RULES.maxAttributePoints - nextTotal };
+}
+export function setAttributePointLimit(newLimit, actor = "master") {
+  if (actor !== "master" || !Number.isInteger(newLimit) || newLimit < 1)
+    return { success: false, message: "Somente o mestre pode alterar o limite de PD." };
+  SHEET_RULES.maxAttributePoints = newLimit;
+  return { success: true, maxAttributePoints: newLimit };
+}
+export function changeResource(sheet, resource, amount, actor = "player") {
+  if (!["health", "stamina"].includes(resource) || !Number.isFinite(amount))
+    return { success: false, message: "Alteração inválida." };
+  if (sheet.resourceControl === "master" && actor !== "master")
+    return { success: false, message: "Vida e Fôlego estão sob controle do mestre." };
+  const bar = sheet.resources[resource];
+  bar.current = Math.max(0, Math.min(bar.max, bar.current + amount));
+  return { success: true, current: bar.current, max: bar.max };
+}
+export function setResourceMaximum(sheet, resource, maximum, actor = "master") {
+  if (actor !== "master" || !["health", "stamina"].includes(resource) ||
+      !Number.isInteger(maximum) || maximum < 1)
+    return { success: false, message: "Somente o mestre pode alterar o máximo do recurso." };
+  sheet.resources[resource].max = maximum;
+  sheet.resources[resource].current = Math.min(sheet.resources[resource].current, maximum);
+  return { success: true };
+}
+export function setProfile(sheet, updates = {}) {
+  if (typeof updates.name === "string") sheet.profile.name = updates.name;
+  if (updates.age !== undefined) sheet.profile.age = String(updates.age);
+  if (updates.profileImage !== undefined) sheet.profile.image = updates.profileImage;
+  return sheet.profile;
+}
+export function addCondition(sheet, condition) {
+  const value = String(condition ?? "").trim();
+  if (!value) return { success: false, message: "Informe uma condição." };
+  if (!sheet.combat.conditions.includes(value)) sheet.combat.conditions.push(value);
+  return { success: true };
+}
+export function removeCondition(sheet, condition) {
+  sheet.combat.conditions = sheet.combat.conditions.filter(value => value !== condition);
+  return { success: true };
+}
